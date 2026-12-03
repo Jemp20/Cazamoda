@@ -19,12 +19,12 @@
 }
 .copy { color: rgba(255,255,255,0.55); font-size: 0.75rem; max-width: 260px; }
 
-/* Enlaces legales: una sola fila ordenada, centrada y con separadores */
+/* Enlaces legales primero, antes del bloque de marca y redes sociales */
 .legalLinks {
   display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
   gap: .6rem 0;
-  padding-top: 1.4rem;
-  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 .privacyLink {
   font-family: 'Jost', sans-serif;

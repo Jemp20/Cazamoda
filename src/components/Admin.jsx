@@ -37,13 +37,14 @@ function comprimirImagen(file) {
     reader.onload = (ev) => {
       const img = new Image()
       img.onload = () => {
-        const MAX = 400
-        let w = img.width, h = img.height
-        if (w > MAX) { h = Math.round((h * MAX) / w); w = MAX }
+        const MAX = 800
+        const scale = Math.min(1, MAX / Math.max(img.width, img.height))
+        const w = Math.round(img.width * scale)
+        const h = Math.round(img.height * scale)
         const canvas = document.createElement('canvas')
         canvas.width = w; canvas.height = h
         canvas.getContext('2d').drawImage(img, 0, 0, w, h)
-        resolve(canvas.toDataURL('image/jpeg', 0.55))
+        resolve(canvas.toDataURL('image/jpeg', 0.75))
       }
       img.src = ev.target.result
     }
@@ -104,6 +105,8 @@ export default function Admin() {
   const [form, setForm]             = useState(EMPTY)
   const [guardado, setGuardado]     = useState(false)
   const [editandoId, setEditandoId] = useState(null)
+  const [guardando, setGuardando]   = useState(false)
+  const [errorGuardado, setErrorGuardado] = useState('')
 
   // Panel nuevo color
   const [colorPanel, setColorPanel]           = useState(false)
@@ -250,19 +253,29 @@ export default function Admin() {
     if (fileRef.current) fileRef.current.value = ''
   }
 
-  const handleGuardar = () => {
-    if (!form.name.trim()) return
-    const imgFinal = form.img || (form.colores?.[0]?.img ?? '')
-    if (!editandoId && !imgFinal) return
+  const handleGuardar = async () => {
+    if (!form.name.trim() || guardando) return
+    const tieneColores = form.colores?.length > 0
+    const imgFinal = tieneColores ? '' : form.img
+    if (!editandoId && !imgFinal && !tieneColores) return
     const payload = { ...form, img: imgFinal }
-    if (editandoId !== null) editar(editandoId, payload)
-    else agregar(payload)
-    setForm(EMPTY)
-    setEditandoId(null)
-    setEditColorTallasIdx(null)
-    if (fileRef.current) fileRef.current.value = ''
-    setGuardado(true)
-    setTimeout(() => setGuardado(false), 2500)
+    setGuardando(true)
+    setErrorGuardado('')
+    try {
+      if (editandoId !== null) await editar(editandoId, payload)
+      else await agregar(payload)
+      setForm(EMPTY)
+      setEditandoId(null)
+      setEditColorTallasIdx(null)
+      if (fileRef.current) fileRef.current.value = ''
+      setGuardado(true)
+      setTimeout(() => setGuardado(false), 2500)
+    } catch (error) {
+      console.error('Error guardando producto:', error)
+      setErrorGuardado(error instanceof Error ? error.message : 'No se pudo guardar el producto.')
+    } finally {
+      setGuardando(false)
+    }
   }
 
   if (cargandoAuth) return <div className={styles.loginWrap}><p className={styles.loginSub}>Cargando…</p></div>
@@ -493,10 +506,11 @@ export default function Admin() {
           <button
             className={styles.addBtn}
             onClick={handleGuardar}
-            disabled={!form.name.trim() || (!editandoId && !imgPrincipal && !(form.colores?.length > 0))}
+            disabled={guardando || !form.name.trim() || (!editandoId && !imgPrincipal && !(form.colores?.length > 0))}
           >
-            {guardado ? '✓ Guardado!' : editandoId ? 'Guardar cambios' : '+ Agregar al catálogo'}
+            {guardando ? 'Guardando…' : guardado ? '✓ Guardado!' : editandoId ? 'Guardar cambios' : '+ Agregar al catálogo'}
           </button>
+          {errorGuardado && <p className={styles.saveError}>{errorGuardado}</p>}
 
           {editandoId && (
             <button className={styles.cancelBtn} onClick={handleCancelarEdicion}>
@@ -514,7 +528,7 @@ export default function Admin() {
                 className={`${styles.card} ${!p.disponible ? styles.cardOff : ''} ${editandoId === p.id ? styles.cardEditing : ''}`}
               >
                 <div className={styles.cardImg}>
-                  <img src={p.img} alt={p.name} />
+                  <img src={p.colores?.[0]?.img || p.img} alt={p.name} />
                   {!p.disponible && <div className={styles.cardBadgeOff}>No disponible</div>}
                   {p.tag && p.disponible && <div className={styles.cardBadge}>{p.tag}</div>}
                   {p.colores?.length > 0 && (

@@ -102,6 +102,8 @@
   font-weight: 400; color: #1a1a1a; margin-bottom: 1.5rem;
 }
 
+.saveError { color: #a05050; font-size: 0.75rem; margin: 0; }
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));

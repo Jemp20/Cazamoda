@@ -28,6 +28,15 @@ function IconTK() {
 export default function Footer() {
   return (
     <footer className={styles.footer}>
+      <nav className={styles.legalLinks} aria-label="Información legal">
+        <a href="/privacidad" className={styles.privacyLink}>Política de privacidad</a>
+        <a href="/aviso-legal" className={styles.privacyLink}>Aviso legal</a>
+        <a href="/cookies" className={styles.privacyLink}>Política de cookies</a>
+        <button type="button" className={styles.privacyLink} onClick={() => window.dispatchEvent(new Event('cazamoda:cookies'))}>
+          Preferencias de cookies
+        </button>
+      </nav>
+
       <div className={styles.main}>
         <div className={styles.logo}>
           CAZA<span>MODA</span>{' '}
@@ -48,15 +57,6 @@ export default function Footer() {
           </a>
         </div>
       </div>
-
-      <nav className={styles.legalLinks} aria-label="Información legal">
-        <a href="/aviso-legal" className={styles.privacyLink}>Aviso legal</a>
-        <a href="/privacidad" className={styles.privacyLink}>Política de privacidad</a>
-        <a href="/cookies" className={styles.privacyLink}>Política de cookies</a>
-        <button type="button" className={styles.privacyLink} onClick={() => window.dispatchEvent(new Event('cazamoda:cookies'))}>
-          Preferencias de cookies
-        </button>
-      </nav>
     </footer>
   )
 }

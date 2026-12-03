@@ -90,19 +90,16 @@
   font-size: 0.58rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #555;
+  color: #888078;
 }
 
 /* ── LOGOS GRID ── */
 .grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1px;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.05);
-  max-width: 960px;
-  margin: 0 auto 5rem;
-  overflow: hidden;
+  gap: 14px;
+  max-width: 1080px;
+  margin: 0 auto 4.5rem;
 }
 
 .cell {
@@ -111,24 +108,28 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 2rem 1rem;
-  background: #0d0d0d;
-  gap: 0.8rem;
-  min-height: 140px;
+  gap: 0.9rem;
+  min-height: 184px;
+  padding: 1.25rem 1rem;
+  border: 1px solid rgba(255,255,255,0.09);
+  background: linear-gradient(145deg, #151412, #11100f);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .cell::after {
   content: '';
   position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 1px;
+  bottom: -1px; left: 18%; right: 18%;
+  height: 2px;
   background: #C9A84C;
   transform: scaleX(0);
-  transition: transform 0.35s;
+  transition: transform 0.3s ease;
 }
 
 .cell:hover {
-  background: rgba(201,168,76,0.04);
+  transform: translateY(-4px);
+  border-color: rgba(201,168,76,0.38);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.22);
 }
 
 .cell:hover::after {
@@ -136,35 +137,28 @@
 }
 
 .logo {
-  width: 110px;
-  height: 65px;
+  width: min(100%, 190px);
+  height: 92px;
+  padding: 11px 16px;
   object-fit: contain;
   object-position: center;
-  filter: grayscale(100%) brightness(0.9) contrast(1.1);
-  mix-blend-mode: luminosity;
-  transition: filter 0.3s, mix-blend-mode 0.3s;
+  background: #fff;
+  border: 1px solid rgba(255,255,255,0.14);
+  transition: transform 0.3s ease;
   display: block;
   flex-shrink: 0;
 }
 
-.logo:hover {
-  filter: grayscale(0%) brightness(1);
-  mix-blend-mode: normal;
-}
-
-.cell:hover .logo {
-  filter: grayscale(0%) brightness(1);
-  mix-blend-mode: normal;
-}
+.cell:hover .logo { transform: scale(1.035); }
 
 .nombre {
   font-family: 'Jost', sans-serif;
-  font-size: 0.55rem;
-  letter-spacing: 0.15em;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: #444;
-  margin-top: 0.5rem;
-  transition: color 0.35s;
+  color: #b7afa4;
+  transition: color 0.25s;
   text-align: center;
   word-break: break-word;
   padding: 0 0.3rem;
@@ -222,18 +216,26 @@
 }
 
 @media (max-width: 580px) {
+  .section { padding: 5rem 1rem 4rem; }
   .grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    overflow: hidden;
+    gap: 10px;
+    margin-bottom: 3.5rem;
   }
   .cell {
-    padding: 1.2rem 0.8rem;
-    min-height: 120px;
+    gap: 0.7rem;
+    min-height: 150px;
+    padding: 0.9rem 0.65rem;
   }
   .logo {
-    width: 80px;
-    height: 50px;
+    width: 100%;
+    max-width: 150px;
+    height: 74px;
+    padding: 9px 12px;
+  }
+  .nombre {
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
   }
   .stats {
     flex-direction: column;
@@ -244,4 +246,11 @@
     border-right: none;
     border-bottom: 1px solid rgba(255,255,255,0.06);
   }
+  .cta { padding: 2.2rem 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell,
+  .cell::after,
+  .logo { transition: none; }
 }

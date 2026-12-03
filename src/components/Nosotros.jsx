@@ -2,8 +2,8 @@ import { useReveal } from '../hooks/useReveal'
 import styles from './Nosotros.module.css'
 
 const features = [
-  { icon: '🏆', title: 'Misión', desc: 'Crear experiencias que logren cumplir las expectativas de nuestros clientes, con ello lograr posicionar a Cazamoda en el mercado del sistema moda con la implementación de sistemas de mejora continua en nuestros procesos y con el uso de tecnologías que nos mantienen a la vanguardia para asi generar beneficios a sus empleados y accionistas.' },
-  { icon: '⭐', title: 'Visión de calidad', desc: 'Accionistas y colaboradores de Cazamoda se unen en un mismo sentimiento y deseo de impulsar la empresa a aumentar presencia en el mercado en el que compite actualmente, logrando después la expansión a mercados nacionales y como objetivo central lograr el impulso a nuevos mercados internacionales.' }, 
+  { title: 'Misión', desc: 'Crear experiencias que logren cumplir las expectativas de nuestros clientes, con ello lograr posicionar a Cazamoda en el mercado del sistema moda con la implementación de sistemas de mejora continua en nuestros procesos y con el uso de tecnologías que nos mantienen a la vanguardia para asi generar beneficios a sus empleados y accionistas.' },
+  { title: 'Visión de calidad', desc: 'Accionistas y colaboradores de Cazamoda se unen en un mismo sentimiento y deseo de impulsar la empresa a aumentar presencia en el mercado en el que compite actualmente, logrando después la expansión a mercados nacionales y como objetivo central lograr el impulso a nuevos mercados internacionales.' },
 ]
 
 export default function Nosotros() {
@@ -50,7 +50,6 @@ y retos que presentan nuestros clientes.
         <div className={styles.features}>
           {features.map(f => (
             <div key={f.title} className={styles.featureItem}>
-              <div className={styles.featureIcon}>{f.icon}</div>
               <div>
                 <h4>{f.title}</h4>
                 <p>{f.desc}</p>

@@ -21,6 +21,9 @@
 .item {
   break-inside: avoid; margin-bottom: 3px;
   overflow: hidden; position: relative; cursor: pointer;
+  display: block; width: 100%; padding: 0; border: 0;
+  background: transparent; color: inherit; text-align: left;
+  font: inherit; appearance: none;
 }
 
 .item img {
@@ -28,10 +31,12 @@
   height: 520px;
   object-fit: cover;
   object-position: top;
-  transition: transform 0.6s ease; filter: brightness(0.9);
-  }
+  transition: transform 0.6s ease;
+  filter: brightness(0.9);
+}
 
 .item:hover img { transform: scale(1.05); filter: brightness(1); }
+.item:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; z-index: 1; }
 
 .hover {
   position: absolute; inset: 0;
@@ -39,8 +44,124 @@
   display: flex; align-items: center; justify-content: center;
   opacity: 0; transition: opacity 0.35s;
 }
-.item:hover .hover { opacity: 1; }
+.item:hover .hover,
+.item:focus-visible .hover { opacity: 1; }
 
-.hover span { color: #fff; font-size: 2rem; line-height: 1; }
+.hover > span {
+  display: flex; align-items: center; gap: 0.5rem;
+  color: #fff; font-family: 'Jost', sans-serif;
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.17em;
+  line-height: 1; text-transform: uppercase;
+}
+
+.modalBackdrop {
+  position: fixed; inset: 0; z-index: 1100;
+  display: flex; align-items: center; justify-content: center;
+  padding: 1.5rem;
+  background: rgba(10,9,8,0.88);
+  backdrop-filter: blur(5px);
+}
+
+.modal {
+  position: relative; display: flex;
+  width: min(100%, 1000px); height: min(82vh, 760px); max-height: 90vh;
+  overflow: hidden;
+  background: #151311;
+  border: 1px solid rgba(184,151,90,0.3);
+  box-shadow: 0 24px 80px rgba(0,0,0,0.45);
+}
+
+.modalImage {
+  display: flex; align-items: center; justify-content: center;
+  flex: 0 0 auto; height: 100%; aspect-ratio: var(--photo-aspect-ratio, 0.75);
+  min-width: 0; min-height: 0; overflow: hidden;
+  background: #0d0c0b;
+}
+
+.modalImage img {
+  display: block; width: 100%; height: 100%; max-width: 100%; max-height: 100%;
+  object-fit: cover; object-position: center;
+}
+
+.modalInfo {
+  display: flex; flex: 1; min-width: 0;
+  flex-direction: column; align-items: flex-start;
+  justify-content: center; padding: 3rem;
+}
+
+.modalTag {
+  color: var(--gold-light); font-family: 'Jost', sans-serif;
+  font-size: 0.65rem; font-weight: 500; letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.modalLine { width: 42px; height: 1px; margin: 1.3rem 0; background: var(--gold); }
+
+.modalPhrase {
+  margin: 0; color: var(--warm-white);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 400; line-height: 1.08;
+}
+
+.modalPrompt {
+  margin: 1.3rem 0 1.5rem; color: rgba(255,255,255,0.62);
+  font-family: 'Jost', sans-serif; font-size: 0.82rem; line-height: 1.7;
+}
+
+.modalCta {
+  display: inline-flex; align-items: center; gap: 0.7rem;
+  padding-bottom: 0.45rem; border-bottom: 1px solid var(--gold);
+  color: var(--gold-light); font-family: 'Jost', sans-serif;
+  font-size: 0.68rem; font-weight: 500; letter-spacing: 0.15em;
+  text-decoration: none; text-transform: uppercase;
+  transition: color 0.2s, gap 0.2s;
+}
+
+.modalCta:hover { gap: 1rem; color: #f0d7a3; }
+
+.modalClose {
+  position: absolute; top: 0.85rem; right: 0.85rem; z-index: 1;
+  display: grid; place-items: center; width: 38px; height: 38px;
+  border: 1px solid rgba(255,255,255,0.35); border-radius: 50%;
+  background: rgba(12,11,10,0.72); color: #fff;
+  font-size: 1.6rem; line-height: 1; cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.modalClose:hover,
+.modalClose:focus-visible { background: var(--gold); border-color: var(--gold); }
 
 @media (max-width: 900px) { .masonry { columns: 2; } }
+
+@media (max-width: 700px) {
+  .modalBackdrop { padding: 0.75rem; }
+  .modal {
+    display: flex; flex-direction: column;
+    width: min(100%, 520px); height: auto; max-height: 92vh; overflow-y: auto;
+  }
+  .modalImage {
+    flex: none; width: 100%; height: auto; min-height: 0;
+    aspect-ratio: var(--photo-aspect-ratio, 0.75);
+  }
+  .modalImage img { max-height: none; }
+  .modalInfo { padding: 1.5rem 1.4rem 1.75rem; }
+  .modalPhrase { font-size: clamp(1.8rem, 8vw, 2.5rem); }
+  .modalPrompt { margin: 0.85rem 0 1.1rem; }
+}
+
+@media (hover: none) {
+  .hover {
+    inset: auto 0 0; height: auto; padding: 0.8rem;
+    justify-content: flex-end;
+    background: linear-gradient(transparent, rgba(0,0,0,0.68));
+    opacity: 1;
+  }
+  .hover > span { font-size: 0.58rem; letter-spacing: 0.1em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item img,
+  .hover,
+  .modalCta,
+  .modalClose { transition: none; }
+}

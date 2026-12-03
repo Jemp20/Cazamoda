@@ -51,6 +51,14 @@ cazamoda/
 | Colores | `src/styles/global.css` → variables `:root` |
 | Dirección / horario | `Contacto.jsx` → array `contactItems` |
 
+## Fotos del catálogo en el plan Spark
+
+Las imágenes se guardan en Firestore junto a cada producto. El panel las comprime a un
+máximo de 800 px y valida que cada documento no supere 800 KiB, dejando margen frente al
+límite de Firestore. Si una prenda tiene muchas variantes, reduce el tamaño o la cantidad
+de fotos. Para mejorar fotos antiguas borrosas, vuelve a subir sus archivos originales;
+la calidad perdida no se puede recuperar desde la copia comprimida.
+
 ## 🌐 Publicar en Netlify (gratis)
 
 ```bash

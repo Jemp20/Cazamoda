@@ -28,6 +28,9 @@
 }
 .links a:hover { color: var(--gold-light); }
 
+.menuButton,
+.mobileCtaItem { display: none; }
+
 .cta {
   background: var(--gold); color: #fff;
   padding: 9px 22px; border: none; cursor: pointer;
@@ -38,14 +41,86 @@
 .cta:hover { background: var(--gold-light); }
 
 @media (max-width: 900px) {
+  .nav { padding: 0 1.25rem; }
+
   .links { display: none; }
+
+  .linksOpen {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0 1.25rem 1rem;
+    background: rgba(17,17,17,0.99);
+    border-bottom: 1px solid rgba(184,151,90,0.3);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+  }
+
+  .linksOpen li {
+    width: 100%;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .linksOpen li:first-child { border-top: none; }
+
+  .linksOpen a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0.65rem 0.25rem;
+  }
+
+  .menuButton {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(212,175,114,0.45);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .menuBar {
+    width: 20px;
+    height: 2px;
+    background: var(--gold-light);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .menuButtonOpen .menuBar:first-child { transform: translateY(7px) rotate(45deg); }
+  .menuButtonOpen .menuBar:nth-child(2) { opacity: 0; }
+  .menuButtonOpen .menuBar:last-child { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobileCtaItem { display: block; padding-top: 0.75rem; }
+
+  .linksOpen .mobileCtaItem a {
+    justify-content: center;
+    min-height: 46px;
+    padding: 0.75rem 1rem;
+    background: var(--gold);
+    color: #fff;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .linksOpen .mobileCtaItem a:hover { background: var(--gold-light); }
+
+  .cta { display: none; }
 }
 
 .logoImg {
   height: 36px;
   width: auto;
   object-fit: contain;
-  filter: brightness(2.5);
+  filter: grayscale(1) sepia(1) saturate(3) brightness(2.3);
+  mix-blend-mode: screen;
 }
 
 @media (max-width: 600px) {

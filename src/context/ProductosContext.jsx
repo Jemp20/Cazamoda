@@ -18,6 +18,16 @@ const DEFAULT_PRODUCTS = [
 
 const ProductosContext = createContext(null)
 const COL = 'productos'
+const MAX_PRODUCT_DOCUMENT_BYTES = 800 * 1024
+
+function validarTamanoProducto(producto) {
+  const tamano = new Blob([JSON.stringify(producto)]).size
+  if (tamano > MAX_PRODUCT_DOCUMENT_BYTES) {
+    throw new Error(
+      'Las fotos superan el límite seguro de Firestore. Reduce su tamaño o la cantidad de variantes.'
+    )
+  }
+}
 
 export function ProductosProvider({ children }) {
   const [productos, setProductos] = useState([])
@@ -67,8 +77,11 @@ export function ProductosProvider({ children }) {
     return () => unsub()
   }, [])
 
-  const agregar = (prod) =>
-    addDoc(collection(db, COL), { ...prod, disponible: true, colores: prod.colores || [] })
+  const agregar = (prod) => {
+    const producto = { ...prod, disponible: true, colores: prod.colores || [] }
+    validarTamanoProducto(producto)
+    return addDoc(collection(db, COL), producto)
+  }
 
   const eliminar = (id) =>
     deleteDoc(doc(db, COL, id))
@@ -76,11 +89,16 @@ export function ProductosProvider({ children }) {
   const toggleDisponible = (id, actual) =>
     updateDoc(doc(db, COL, id), { disponible: !actual })
 
-  const editar = (id, datos) =>
-    updateDoc(doc(db, COL, id), { ...datos, colores: datos.colores || [] })
+  const editar = (id, datos) => {
+    const producto = { ...datos, colores: datos.colores || [] }
+    validarTamanoProducto(producto)
+    return updateDoc(doc(db, COL, id), producto)
+  }
 
   return (
-    <ProductosContext.Provider value={{ productos, agregar, eliminar, toggleDisponible, editar, cargando }}>
+    <ProductosContext.Provider value={{
+      productos, agregar, eliminar, toggleDisponible, editar, cargando
+    }}>
       {children}
     </ProductosContext.Provider>
   )
